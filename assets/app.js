@@ -15,18 +15,18 @@
   ];
   var MENU = [
     /* Chicken */
-    { id: "whole", cat: "chicken", name: "Old-Fashioned Fried Whole Chicken (UNCUT)", price: 37.50, img: "assets/whole.jpg", desc: "A whole chicken fried to a golden crisp the old-fashioned way, served uncut and crowned with garlic.", pop: "Signature" },
+    { id: "whole", cat: "chicken", name: "Old-Fashioned Fried Whole Chicken (UNCUT)", price: 37.50, img: "assets/whole.jpg", desc: "A whole chicken fried to a golden crisp the old-fashioned way, served uncut for easy sharing.", pop: "Signature" },
     { id: "whole-combo", cat: "chicken", name: "Old-Fashioned Fried Whole Chicken Combo (UNCUT)", price: 43.75, desc: "Whole chicken fried to a golden crisp in a classic old-fashioned style, served uncut for easy sharing." },
     { id: "fried", cat: "chicken", name: "Fried Chicken", price: 36.25, img: "assets/hero.jpg" },
     { id: "halfnhalf", cat: "chicken", name: "Half n Half Fried Chicken", price: 37.50, desc: "Half-and-half order of crispy Korean fried chicken, split between two flavors." },
-    { id: "wing12", cat: "chicken", name: "Wing 12pc", price: 26.25, img: "assets/yangnyeom.jpg", desc: "Chicken wings coated in a red glaze. 12 pieces.", pop: "#1 most liked" },
-    { id: "wing18", cat: "chicken", name: "Wing 18pc", price: 32.50, desc: "Crispy chicken wings, fried to a golden crunch. 18 pieces.", pop: "#3 most liked" },
-    { id: "wing6", cat: "chicken", name: "Wings 6pc", price: 16.25 },
-    { id: "boneless-s", cat: "chicken", name: "Boneless (Small)", price: 24.99 },
-    { id: "boneless-l", cat: "chicken", name: "Boneless (Large)", price: 31.25, img: "assets/boneless.jpg" },
-    { id: "halfnhalf-b", cat: "chicken", name: "Half N Half Boneless", price: 26.25 },
+    { id: "wing12", cat: "chicken", name: "Wing 12pc", price: 26.25, img: "assets/yangnyeom.jpg", desc: "Chicken wings coated in a red glaze. 12 pieces.", pop: "#1 most liked" , flavors: true },
+    { id: "wing18", cat: "chicken", name: "Wing 18pc", price: 32.50, desc: "Crispy chicken wings, fried to a golden crunch. 18 pieces.", pop: "#3 most liked" , flavors: true },
+    { id: "wing6", cat: "chicken", name: "Wings 6pc", price: 16.25 , flavors: true },
+    { id: "boneless-s", cat: "chicken", name: "Boneless (Small)", price: 24.99 , flavors: true },
+    { id: "boneless-l", cat: "chicken", name: "Boneless (Large)", price: 31.25, img: "assets/boneless.jpg" , flavors: true },
+    { id: "halfnhalf-b", cat: "chicken", name: "Half N Half Boneless", price: 26.25 , flavors: true },
     /* Specialty */
-    { id: "tteok", cat: "specialty", name: "Tteokbokki (Spicy Rice Cakes)", price: 24.99, img: "assets/tteok.jpg" },
+    { id: "tteok", cat: "specialty", name: "Tteokbokki (Spicy Rice Cakes)", price: 24.99, img: "assets/tteok.jpg", desc: "Chewy rice cakes in a glossy, fiery red sauce." },
     { id: "fishcake-soup", cat: "specialty", name: "Fishcake Soup", price: 24.99 },
     { id: "sundae-stir", cat: "specialty", name: "Sautéed Spicy Sundae", price: 32.50 },
     { id: "sundae", cat: "specialty", name: "Sundae (Korean Steamed Blood Sausage)", price: 19.99 },
@@ -329,7 +329,7 @@
     if (!btn) return;
     var item = byId(btn.getAttribute("data-add"));
     if (!item) return;
-    if (item.cat === "chicken") openSheet(item);
+    if (item.flavors) openSheet(item);
     else addToCart(item, null, 1);
   });
 
