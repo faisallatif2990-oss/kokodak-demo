@@ -8,50 +8,47 @@
   /* ================= data ================= */
   var FLAVORS = ["Original", "Yangnyeom", "Soy Garlic", "Hot Soy", "Snowing Cheese"];
   var CATEGORIES = [
-    { id: "chicken", label: "Chicken", kr: "치킨" },
-    { id: "specialty", label: "Specialty", kr: "특별요리" },
-    { id: "sides", label: "Sides", kr: "사이드" },
-    { id: "extras", label: "Extras", kr: "추가" }
+    { id: "chicken", label: "Chicken" },
+    { id: "specialty", label: "Specialty" },
+    { id: "sides", label: "Sides" },
+    { id: "extras", label: "Extras" }
   ];
   var MENU = [
     /* Chicken */
     { id: "whole", cat: "chicken", name: "Old-Fashioned Fried Whole Chicken (UNCUT)", price: 37.50, img: "assets/whole.jpg", desc: "A whole chicken fried to a golden crisp the old-fashioned way, served uncut for easy sharing.", pop: "Signature" },
-    { id: "whole-combo", cat: "chicken", name: "Old-Fashioned Fried Whole Chicken Combo (UNCUT)", price: 43.75, desc: "Whole chicken fried to a golden crisp in a classic old-fashioned style, served uncut for easy sharing." },
+    { id: "whole-combo", cat: "chicken", name: "Old-Fashioned Fried Whole Chicken Combo (UNCUT)", price: 43.75, img: "assets/menu-whole-combo.jpg", desc: "Whole chicken fried to a golden crisp in a classic old-fashioned style, served uncut for easy sharing." },
     { id: "fried", cat: "chicken", name: "Fried Chicken", price: 36.25, img: "assets/hero.jpg" },
-    { id: "halfnhalf", cat: "chicken", name: "Half n Half Fried Chicken", price: 37.50, desc: "Half-and-half order of crispy Korean fried chicken, split between two flavors." },
-    { id: "wing12", cat: "chicken", name: "Wing 12pc", price: 26.25, img: "assets/yangnyeom.jpg", desc: "Chicken wings coated in a red glaze. 12 pieces.", pop: "#1 most liked" , flavors: true },
-    { id: "wing18", cat: "chicken", name: "Wing 18pc", price: 32.50, desc: "Crispy chicken wings, fried to a golden crunch. 18 pieces.", pop: "#3 most liked" , flavors: true },
-    { id: "wing6", cat: "chicken", name: "Wings 6pc", price: 16.25 , flavors: true },
-    { id: "boneless-s", cat: "chicken", name: "Boneless (Small)", price: 24.99 , flavors: true },
-    { id: "boneless-l", cat: "chicken", name: "Boneless (Large)", price: 31.25, img: "assets/boneless.jpg" , flavors: true },
-    { id: "halfnhalf-b", cat: "chicken", name: "Half N Half Boneless", price: 26.25 , flavors: true },
+    { id: "halfnhalf", cat: "chicken", name: "Half n Half Fried Chicken", price: 37.50, img: "assets/menu-halfnhalf.jpg", desc: "Half-and-half order of crispy Korean fried chicken, split between two flavors." },
+    { id: "wing12", cat: "chicken", name: "Wing 12pc", price: 26.25, img: "assets/yangnyeom.jpg", desc: "Chicken wings coated in a red glaze. 12 pieces.", pop: "#1 most liked", flavors: true },
+    { id: "wing18", cat: "chicken", name: "Wing 18pc", price: 32.50, img: "assets/menu-wing18.jpg", desc: "Crispy chicken wings, fried to a golden crunch. 18 pieces.", pop: "#3 most liked", flavors: true },
+    { id: "wing6", cat: "chicken", name: "Wings 6pc", price: 16.25, img: "assets/menu-wing6.jpg", flavors: true },
+    { id: "boneless-s", cat: "chicken", name: "Boneless (Small)", price: 24.99, img: "assets/menu-boneless-s.jpg", flavors: true },
+    { id: "boneless-l", cat: "chicken", name: "Boneless (Large)", price: 31.25, img: "assets/boneless.jpg", flavors: true },
+    { id: "halfnhalf-b", cat: "chicken", name: "Half N Half Boneless", price: 26.25, img: "assets/menu-halfnhalf-b.jpg", flavors: true },
     /* Specialty */
     { id: "tteok", cat: "specialty", name: "Tteokbokki (Spicy Rice Cakes)", price: 24.99, img: "assets/tteok.jpg", desc: "Chewy rice cakes in a glossy, fiery red sauce." },
-    { id: "fishcake-soup", cat: "specialty", name: "Fishcake Soup", price: 24.99 },
-    { id: "sundae-stir", cat: "specialty", name: "Sautéed Spicy Sundae", price: 32.50 },
-    { id: "sundae", cat: "specialty", name: "Sundae (Korean Steamed Blood Sausage)", price: 19.99 },
-    { id: "kimchi-rice", cat: "specialty", name: "Kimchi Spam Fried Rice", price: 24.99 },
+    { id: "fishcake-soup", cat: "specialty", name: "Fishcake Soup", price: 24.99, img: "assets/menu-fishcake-soup.jpg" },
+    { id: "sundae-stir", cat: "specialty", name: "Sautéed Spicy Sundae", price: 32.50, img: "assets/menu-sundae-stir.jpg" },
+    { id: "sundae", cat: "specialty", name: "Sundae (Korean Steamed Blood Sausage)", price: 19.99, img: "assets/menu-sundae.jpg" },
+    { id: "kimchi-rice", cat: "specialty", name: "Kimchi Spam Fried Rice", price: 24.99, img: "assets/menu-kimchi-rice.jpg" },
     { id: "donkatsu", cat: "specialty", name: "Pork Cutlet (Donkatsu)", price: 24.99, img: "assets/donkatsu.jpg" },
-    { id: "fish-cutlet", cat: "specialty", name: "Fish Cutlet", price: 24.99 },
+    { id: "fish-cutlet", cat: "specialty", name: "Fish Cutlet", price: 24.99, img: "assets/menu-fish-cutlet.jpg" },
     /* Sides */
     { id: "fries", cat: "sides", name: "French Fries", price: 6.25, img: "assets/fries.jpg", pop: "#2 most liked" },
-    { id: "pepper", cat: "sides", name: "Fried Korean Pepper (10 pcs)", price: 12.50 },
-    { id: "cheese-stick", cat: "sides", name: "Cheese Stick (10 pcs)", price: 14.99 },
+    { id: "pepper", cat: "sides", name: "Fried Korean Pepper (10 pcs)", price: 12.50, img: "assets/menu-pepper.jpg" },
+    { id: "cheese-stick", cat: "sides", name: "Cheese Stick (10 pcs)", price: 14.99, img: "assets/menu-cheese-stick.jpg" },
     /* Extras */
-    { id: "radish", cat: "extras", name: "Pickled Radish (치킨무)", price: 2.00 },
-    { id: "cucumber", cat: "extras", name: "Pickled Cucumber (오이피클)", price: 2.00 },
-    { id: "cabbage", cat: "extras", name: "Cabbage Salad (양배추 샐러드)", price: 3.75 },
-    { id: "honey-mustard", cat: "extras", name: "Honey Mustard (허니머스타드 소스)", price: 1.25 },
-    { id: "yang-sauce", cat: "extras", name: "Yangnyum (양념 소스)", price: 1.25 }
-  ];
-  var FEATURED = [
-    { id: "wing12", tag: "#1 MOST LIKED" },
-    { id: "whole", tag: "THE SIGNATURE" },
-    { id: "tteok", tag: "POCHA CLASSIC" }
+    { id: "radish", cat: "extras", name: "Pickled Radish", price: 2.00, img: "assets/menu-radish.jpg" },
+    { id: "cucumber", cat: "extras", name: "Pickled Cucumber", price: 2.00, img: "assets/menu-cucumber.jpg" },
+    { id: "cabbage", cat: "extras", name: "Cabbage Salad", price: 3.75, img: "assets/menu-cabbage.jpg" },
+    { id: "honey-mustard", cat: "extras", name: "Honey Mustard", price: 1.25, img: "assets/menu-honey-mustard.jpg" },
+    { id: "yang-sauce", cat: "extras", name: "Yangnyum Sauce", price: 1.25, img: "assets/menu-yang-sauce.jpg" }
   ];
   var STATUSES = ["Received", "Preparing", "Ready for pickup", "Picked up"];
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function byId(id) { return MENU.filter(function (m) { return m.id === id; })[0]; }
+  function catLabel(id) { return CATEGORIES.filter(function (c) { return c.id === id; })[0].label; }
   function money(n) { return "$" + n.toFixed(2); }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -63,7 +60,6 @@
   var cart = [];           /* {id, flavor, qty} */
   var orders = [];         /* placed orders, shared with dashboard */
   var ownerFingerprint = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"; /* preset owner code, stored only as SHA-256 */
-  var activeTab = "all";
 
   /* ================= sha-256 (subtle, with JS fallback) ================= */
   function sha256Sync(ascii) {
@@ -141,71 +137,179 @@
     toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2400);
   }
 
-  /* ================= featured cards ================= */
-  var featuredGrid = document.getElementById("featuredGrid");
-  featuredGrid.innerHTML = FEATURED.map(function (f) {
-    var m = byId(f.id);
-    return '<article class="dish-card" data-tilt>'
-      + '<img src="' + m.img + '" alt="' + esc(m.name) + '" loading="lazy" />'
-      + '<div class="dish-card-body">'
-      + '<span class="dish-tag">' + f.tag + '</span>'
-      + "<h3>" + esc(m.name) + "</h3>"
-      + "<p>" + esc(m.desc || "") + "</p>"
-      + '<div class="dish-card-foot"><span class="price">' + money(m.price) + "</span>"
-      + '<button class="add-btn" type="button" data-add="' + m.id + '">Add to order</button></div>'
-      + "</div></article>";
-  }).join("");
+  /* ================= hero slider ================= */
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var dots = Array.prototype.slice.call(document.querySelectorAll(".hero-dot"));
+  var heroEl = document.getElementById("hero");
+  var curSlide = 0, heroTimer = null, heroPaused = false;
 
-  /* 3D tilt on featured cards (fine pointers only) */
-  if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.querySelectorAll("[data-tilt]").forEach(function (card) {
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        var rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
-        var ry = ((e.clientX - r.left) / r.width - 0.5) * 9;
-        card.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
-      });
-      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
-    });
+  function burstCrumbs(slide) {
+    if (reducedMotion) return;
+    var zone = slide.querySelector(".burst-zone");
+    if (!zone) return;
+    zone.innerHTML = "";
+    var rect = zone.getBoundingClientRect();
+    var cx = rect.width * 0.52, cy = rect.height * 0.46;
+    for (var i = 0; i < 22; i++) {
+      var s = document.createElement("span");
+      s.className = "crumb";
+      var size = 4 + Math.random() * 9;
+      s.style.width = size + "px";
+      s.style.height = size + "px";
+      s.style.left = cx + "px";
+      s.style.top = cy + "px";
+      zone.appendChild(s);
+      var ang = Math.random() * Math.PI * 2;
+      var dist = 120 + Math.random() * Math.max(180, rect.width * 0.34);
+      var dx = Math.cos(ang) * dist;
+      var dy = Math.sin(ang) * dist * 0.72 - 40;
+      s.animate([
+        { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+        { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(0.35)", opacity: 0 }
+      ], { duration: 750 + Math.random() * 450, easing: "cubic-bezier(.16,.84,.3,1)", delay: Math.random() * 90 });
+    }
+    setTimeout(function () { zone.innerHTML = ""; }, 1500);
   }
 
-  /* ================= menu rendering ================= */
-  var tabsEl = document.getElementById("menuTabs");
-  var listEl = document.getElementById("menuList");
-  var tabDefs = [{ id: "all", label: "Everything" }].concat(CATEGORIES);
-  tabsEl.innerHTML = tabDefs.map(function (t) {
-    return '<button class="tab-btn" type="button" role="tab" data-tab="' + t.id + '" aria-selected="' + (t.id === "all") + '">' + t.label + "</button>";
-  }).join("");
-
-  function itemHTML(m) {
-    return '<div class="menu-item">'
-      + (m.img ? '<img src="' + m.img + '" alt="" loading="lazy" />' : "")
-      + '<div class="menu-item-main"><div class="menu-item-top"><h3>' + esc(m.name) + "</h3>"
-      + (m.pop ? '<span class="pop-dot">' + esc(m.pop).toUpperCase() + "</span>" : "")
-      + "</div>"
-      + (m.desc ? "<p>" + esc(m.desc) + "</p>" : "")
-      + '</div><div class="menu-item-side"><span class="price">' + money(m.price) + "</span>"
-      + '<button class="add-mini" type="button" data-add="' + m.id + '" aria-label="Add ' + esc(m.name) + ' to order">+</button></div></div>';
-  }
-  function renderMenu() {
-    var cats = activeTab === "all" ? CATEGORIES : CATEGORIES.filter(function (c) { return c.id === activeTab; });
-    var html = "";
-    cats.forEach(function (c) {
-      html += '<h3 class="menu-group-title" style="grid-column:1/-1">' + c.label + " <span>" + c.kr + "</span></h3>";
-      MENU.filter(function (m) { return m.cat === c.id; }).forEach(function (m) { html += itemHTML(m); });
+  function goSlide(n, fromAuto) {
+    var next = (n + slides.length) % slides.length;
+    slides.forEach(function (s, i) {
+      var on = i === next;
+      s.classList.toggle("is-active", on);
+      s.classList.toggle("is-leaving", i === curSlide && !on);
+      s.setAttribute("aria-hidden", String(!on));
     });
-    listEl.innerHTML = html;
-    tabsEl.querySelectorAll(".tab-btn").forEach(function (b) {
-      b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === activeTab));
-    });
+    dots.forEach(function (d, i) { d.classList.toggle("is-on", i === next); });
+    if (next === 1 && curSlide !== 1) burstCrumbs(slides[1]);
+    curSlide = next;
+    restartHeroTimer();
   }
-  tabsEl.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-tab]");
-    if (!b) return;
-    activeTab = b.getAttribute("data-tab");
-    renderMenu();
+  function restartHeroTimer() {
+    clearInterval(heroTimer);
+    if (reducedMotion) return;
+    heroTimer = setInterval(function () {
+      if (!heroPaused && !document.hidden) goSlide(curSlide + 1, true);
+    }, 5600);
+  }
+  document.getElementById("heroNext").addEventListener("click", function () { goSlide(curSlide + 1); });
+  document.getElementById("heroPrev").addEventListener("click", function () { goSlide(curSlide - 1); });
+  document.getElementById("heroDots").addEventListener("click", function (e) {
+    var d = e.target.closest("[data-goto]");
+    if (d) goSlide(+d.getAttribute("data-goto"));
   });
-  renderMenu();
+  heroEl.addEventListener("pointerenter", function () { heroPaused = true; });
+  heroEl.addEventListener("pointerleave", function () { heroPaused = false; });
+  heroEl.addEventListener("focusin", function () { heroPaused = true; });
+  heroEl.addEventListener("focusout", function () { heroPaused = false; });
+  var touchX = null;
+  heroEl.addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+  heroEl.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 48) goSlide(curSlide + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+  restartHeroTimer();
+
+  /* ================= crispy process (scroll-driven) ================= */
+  var stepEls = Array.prototype.slice.call(document.querySelectorAll(".cstep"));
+  var stepImgs = Array.prototype.slice.call(document.querySelectorAll(".crispy-img"));
+  function setStep(n) {
+    stepEls.forEach(function (el, i) { el.classList.toggle("is-on", i === n); });
+    stepImgs.forEach(function (img, i) { img.classList.toggle("is-on", i === n); });
+  }
+  if ("IntersectionObserver" in window) {
+    var stepObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) setStep(+en.target.getAttribute("data-step"));
+      });
+    }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
+    stepEls.forEach(function (el) { stepObs.observe(el); });
+  }
+
+  /* ================= the menu book ================= */
+  var bookEl = document.getElementById("book");
+  var bookListEl = document.getElementById("bookList");
+  var flipPage = document.getElementById("flipPage");
+  var dishWrap = document.querySelector(".page-dish");
+  var selectedId = "wing12";
+  var flipTimer = null;
+
+  var listHTML = "";
+  CATEGORIES.forEach(function (c) {
+    listHTML += '<p class="book-cat-title">' + c.label + "</p>";
+    MENU.filter(function (m) { return m.cat === c.id; }).forEach(function (m) {
+      listHTML += '<div class="menu-row' + (m.id === selectedId ? " is-selected" : "") + '" role="option" tabindex="0" aria-selected="' + (m.id === selectedId) + '" data-select="' + m.id + '">'
+        + '<img src="' + m.img + '" alt="" loading="lazy" />'
+        + '<span class="row-main"><span class="row-name">' + esc(m.name) + "</span>"
+        + (m.pop ? '<span class="row-pop">' + esc(m.pop).toUpperCase() + "</span>" : "")
+        + '</span><span class="row-price">' + money(m.price) + "</span>"
+        + '<span class="row-add" data-add="' + m.id + '" role="button" aria-label="Add ' + esc(m.name) + ' to order">+</span>'
+        + "</div>";
+    });
+  });
+  bookListEl.innerHTML = listHTML;
+
+  function paintBook(item) {
+    document.getElementById("bookDishImg").src = item.img;
+    document.getElementById("bookDishImg").alt = item.name;
+    document.getElementById("bookDishName").textContent = item.name;
+    document.getElementById("bookDishPrice").textContent = money(item.price);
+    document.getElementById("bookCat").textContent = catLabel(item.cat);
+    document.getElementById("bookDesc").textContent = item.desc || (item.flavors
+      ? "Pick your flavor: Original, Yangnyeom, Soy Garlic, Hot Soy or Snowing Cheese."
+      : "From the Kokodak kitchen, made to order.");
+    var addBtn = document.getElementById("bookAddBtn");
+    addBtn.setAttribute("data-add", item.id);
+    document.getElementById("bookAddPrice").textContent = money(item.price);
+    dishWrap.classList.remove("pop");
+    void dishWrap.offsetWidth;
+    dishWrap.classList.add("pop");
+  }
+  function selectItem(id, animate) {
+    var item = byId(id);
+    if (!item) return;
+    selectedId = id;
+    bookListEl.querySelectorAll(".menu-row").forEach(function (r) {
+      var on = r.getAttribute("data-select") === id;
+      r.classList.toggle("is-selected", on);
+      r.setAttribute("aria-selected", String(on));
+    });
+    if (animate && !reducedMotion && bookEl.classList.contains("open")) {
+      flipPage.classList.remove("flipping");
+      void flipPage.offsetWidth;
+      flipPage.classList.add("flipping");
+      clearTimeout(flipTimer);
+      flipTimer = setTimeout(function () { paintBook(item); }, 290);
+    } else {
+      paintBook(item);
+    }
+  }
+  bookListEl.addEventListener("click", function (e) {
+    if (e.target.closest("[data-add]")) return; /* quick-add handled globally */
+    var row = e.target.closest("[data-select]");
+    if (row) selectItem(row.getAttribute("data-select"), true);
+  });
+  bookListEl.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var row = e.target.closest("[data-select]");
+    if (row && !e.target.closest("[data-add]")) {
+      e.preventDefault();
+      selectItem(row.getAttribute("data-select"), true);
+    }
+  });
+  paintBook(byId(selectedId));
+
+  if ("IntersectionObserver" in window) {
+    var bookObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { bookEl.classList.add("open"); bookObs.disconnect(); }
+      });
+    }, { threshold: 0.35 });
+    bookObs.observe(bookEl);
+  } else {
+    bookEl.classList.add("open");
+  }
 
   /* ================= item sheet (flavor picker) ================= */
   var sheet = document.getElementById("itemSheet");
@@ -323,7 +427,7 @@
   document.getElementById("toCheckoutBtn").addEventListener("click", function () { showView("viewCheckout"); });
   document.getElementById("backToCartBtn").addEventListener("click", function () { showView("viewCart"); });
 
-  /* add buttons (menu + featured) */
+  /* add buttons (book rows, book page button — anything with data-add) */
   document.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-add]");
     if (!btn) return;
