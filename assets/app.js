@@ -563,6 +563,7 @@
     ordersScrim.hidden = true;
   }
   document.getElementById("navOrdersBtn").addEventListener("click", openOrders);
+  document.getElementById("mobileOrdersBtn").addEventListener("click", openOrders);
   ordersScrim.addEventListener("click", closeOrders);
   ordersModal.querySelector("[data-close-orders]").addEventListener("click", closeOrders);
 
