@@ -8,12 +8,6 @@
 
   /* ================= data ================= */
   var FLAVORS = ["Original", "Yangnyeom", "Soy Garlic", "Hot Soy", "Snowing Cheese"];
-  var CATEGORIES = [
-    { id: "chicken", label: "Chicken" },
-    { id: "specialty", label: "Specialty" },
-    { id: "sides", label: "Sides" },
-    { id: "extras", label: "Extras" }
-  ];
   var MENU = [
     /* Chicken */
     { id: "whole", cat: "chicken", name: "Old-Fashioned Fried Whole Chicken (UNCUT)", price: 37.50, img: "assets/whole.jpg", desc: "Golden-crisp whole chicken, uncut for sharing.", pop: "Signature" },
@@ -49,7 +43,6 @@
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function byId(id) { return MENU.filter(function (m) { return m.id === id; })[0]; }
-  function catLabel(id) { return CATEGORIES.filter(function (c) { return c.id === id; })[0].label; }
   function money(n) { return "$" + n.toFixed(2); }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -204,7 +197,9 @@
   /* ---- menu at a glance: horizontal dish slider ----
      The filtered dishes render as slides in a scroll-snap track: a finger
      swipe moves through them on touch screens, and on desktop the track
-     can be dragged with the mouse (plus prev/next buttons). */
+     can be dragged with the mouse (plus prev/next buttons). On its own it
+     also drifts slowly (auto-slide below); any manual interaction pauses
+     that drift so it never fights the visitor. */
   var menuGridEl = document.getElementById("menuGrid");
   var sliderPrev = document.getElementById("sliderPrev");
   var sliderNext = document.getElementById("sliderNext");
@@ -241,14 +236,81 @@
       c.classList.toggle("is-on", c === chip);
     });
     renderMenuGrid(chip.getAttribute("data-filter"));
+    restartAutoSlide();
   });
   menuGridEl.addEventListener("scroll", updateSliderUI, { passive: true });
   window.addEventListener("resize", updateSliderUI);
   function slideBy(dir) {
     menuGridEl.scrollBy({ left: dir * slideStep(), behavior: reducedMotion ? "auto" : "smooth" });
   }
-  sliderPrev.addEventListener("click", function () { slideBy(-1); });
-  sliderNext.addEventListener("click", function () { slideBy(1); });
+  sliderPrev.addEventListener("click", function () { pauseAutoSlide(); slideBy(-1); });
+  sliderNext.addEventListener("click", function () { pauseAutoSlide(); slideBy(1); });
+
+  /* ---- gentle auto-slide (showroom drift) ----
+     The track drifts slowly by itself — about one slide width every
+     ~5 seconds (55px/s continuous drift, looping back to the start at
+     the end). Scroll-snap is suspended while drifting so the motion
+     stays smooth; the moment the visitor touches, drags, wheels over
+     or clicks the track (or uses the arrows), the drift stops and
+     only resumes after 7 seconds without interaction. */
+  var autoRaf = null;
+  var autoLastTs = null;
+  var autoPaused = false;
+  var autoResumeTimer = null;
+  var autoInView = true;
+  function autoLoop(ts) {
+    autoRaf = null;
+    if (autoPaused || reducedMotion) return;
+    if (autoLastTs != null && !document.hidden && autoInView) {
+      var dt = Math.min(50, ts - autoLastTs);
+      var maxScroll = menuGridEl.scrollWidth - menuGridEl.clientWidth;
+      if (maxScroll > 4 && menuGridEl.children.length) {
+        if (menuGridEl.scrollLeft >= maxScroll - 2) {
+          menuGridEl.scrollLeft = 0;
+        } else {
+          menuGridEl.scrollLeft += dt * 0.055;
+        }
+      }
+    }
+    autoLastTs = ts;
+    autoRaf = window.requestAnimationFrame(autoLoop);
+  }
+  function startAutoSlide() {
+    if (reducedMotion || autoPaused || autoRaf != null) return;
+    autoLastTs = null;
+    menuGridEl.style.scrollSnapType = "none";
+    autoRaf = window.requestAnimationFrame(autoLoop);
+  }
+  function pauseAutoSlide() {
+    autoPaused = true;
+    if (autoRaf != null) { window.cancelAnimationFrame(autoRaf); autoRaf = null; }
+    menuGridEl.style.scrollSnapType = "";
+    if (autoResumeTimer) clearTimeout(autoResumeTimer);
+    autoResumeTimer = setTimeout(function () {
+      autoResumeTimer = null;
+      autoPaused = false;
+      startAutoSlide();
+    }, 7000);
+  }
+  function restartAutoSlide() {
+    if (autoResumeTimer) { clearTimeout(autoResumeTimer); autoResumeTimer = null; }
+    autoPaused = false;
+    startAutoSlide();
+  }
+  menuGridEl.addEventListener("pointerdown", pauseAutoSlide);
+  menuGridEl.addEventListener("touchstart", pauseAutoSlide, { passive: true });
+  menuGridEl.addEventListener("wheel", pauseAutoSlide, { passive: true });
+  menuGridEl.addEventListener("click", pauseAutoSlide);
+  if ("IntersectionObserver" in window) {
+    var autoObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { autoInView = en.isIntersecting; });
+    }, { threshold: 0.15 });
+    autoObs.observe(menuGridEl);
+  }
+  document.addEventListener("visibilitychange", function () {
+    autoLastTs = null;
+  });
+  startAutoSlide();
   /* mouse drag-to-slide (touch swipe is native scroll) */
   var dragState = null;
   var suppressSlideClick = false;
@@ -299,88 +361,6 @@
       });
     }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
     stepEls.forEach(function (el) { stepObs.observe(el); });
-  }
-
-  /* ================= the menu book ================= */
-  var bookEl = document.getElementById("bookEl");
-  var bookListEl = document.getElementById("bookList");
-  var dishWrap = document.getElementById("pageRight");
-  var selectedId = "wing12";
-
-  var listHTML = "";
-  var rowNum = 0;
-  CATEGORIES.forEach(function (c) {
-    listHTML += '<p class="book-cat-title">' + c.label + "</p>";
-    MENU.filter(function (m) { return m.cat === c.id; }).forEach(function (m) {
-      rowNum++;
-      var num = (rowNum < 10 ? "0" : "") + rowNum;
-      listHTML += '<div class="menu-row' + (m.id === selectedId ? " is-selected" : "") + '" role="option" tabindex="0" aria-selected="' + (m.id === selectedId) + '" data-select="' + m.id + '">'
-        + '<span class="row-num" aria-hidden="true">' + num + "</span>"
-        + '<span class="row-main"><span class="row-name">' + esc(m.name) + "</span>"
-        + (m.pop ? '<span class="row-pop">' + esc(m.pop).toUpperCase() + "</span>" : "")
-        + '</span><span class="row-price">' + money(m.price) + "</span>"
-        + '<span class="row-add" data-add="' + m.id + '" role="button" aria-label="Add ' + esc(m.name) + ' to order">+</span>'
-        + "</div>";
-    });
-  });
-  bookListEl.innerHTML = listHTML;
-  /* keep the pre-selected name in view inside the page when the book opens */
-  var selRow = bookListEl.querySelector(".menu-row.is-selected");
-  if (selRow) bookListEl.scrollTop = Math.max(0, selRow.offsetTop - bookListEl.offsetTop - 46);
-
-  function paintBook(item) {
-    document.getElementById("bookDishImg").src = item.img;
-    document.getElementById("bookDishImg").alt = item.name;
-    document.getElementById("bookDishName").textContent = item.name;
-    document.getElementById("bookDishPrice").textContent = money(item.price);
-    document.getElementById("bookCat").textContent = catLabel(item.cat);
-    document.getElementById("bookDesc").textContent = item.desc || (item.flavors
-      ? "Your pick of five flavors."
-      : "From the Kokodak kitchen, made to order.");
-    var addBtn = document.getElementById("bookAddBtn");
-    addBtn.setAttribute("data-add", item.id);
-    document.getElementById("bookAddPrice").textContent = money(item.price);
-    dishWrap.classList.remove("pop");
-    void dishWrap.offsetWidth;
-    dishWrap.classList.add("pop");
-  }
-  function selectItem(id) {
-    var item = byId(id);
-    if (!item) return;
-    selectedId = id;
-    bookListEl.querySelectorAll(".menu-row").forEach(function (r) {
-      var on = r.getAttribute("data-select") === id;
-      r.classList.toggle("is-selected", on);
-      r.setAttribute("aria-selected", String(on));
-    });
-    /* the name comes forward in the list and the dish pops out of the
-       book's centre onto the right page at the same moment */
-    paintBook(item);
-  }
-  bookListEl.addEventListener("click", function (e) {
-    if (e.target.closest("[data-add]")) return; /* quick-add handled globally */
-    var row = e.target.closest("[data-select]");
-    if (row) selectItem(row.getAttribute("data-select"));
-  });
-  bookListEl.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    var row = e.target.closest("[data-select]");
-    if (row && !e.target.closest("[data-add]")) {
-      e.preventDefault();
-      selectItem(row.getAttribute("data-select"));
-    }
-  });
-  paintBook(byId(selectedId));
-
-  if ("IntersectionObserver" in window) {
-    var bookObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { bookEl.classList.add("open"); bookObs.disconnect(); }
-      });
-    }, { threshold: 0.35 });
-    bookObs.observe(bookEl);
-  } else {
-    bookEl.classList.add("open");
   }
 
   /* ================= item sheet (flavor picker) ================= */
@@ -519,7 +499,7 @@
   document.getElementById("toCheckoutBtn").addEventListener("click", function () { showView("viewCheckout"); });
   document.getElementById("backToCartBtn").addEventListener("click", function () { showView("viewCart"); });
 
-  /* add buttons (book rows, book page button — anything with data-add) */
+  /* add buttons (anything with data-add) */
   document.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-add]");
     if (!btn) return;
