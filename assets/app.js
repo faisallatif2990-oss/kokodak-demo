@@ -32,12 +32,24 @@
     { id: "fries", cat: "sides", name: "French Fries", price: 6.25, img: "assets/fries.jpg", pop: "#2 most liked" },
     { id: "pepper", cat: "sides", name: "Fried Korean Pepper (10 pcs)", price: 12.50, img: "assets/menu-pepper.jpg" },
     { id: "cheese-stick", cat: "sides", name: "Cheese Stick (10 pcs)", price: 14.99, img: "assets/menu-cheese-stick.jpg" },
+    { id: "seaweed-roll", cat: "sides", name: "Fried Seaweed Roll (10 pcs)", price: 12.50, img: "assets/menu-seaweed-roll.jpg", desc: "Crispy battered seaweed rolls with a glass-noodle filling. 10 pieces." },
+    { id: "dumplings", cat: "sides", name: "Fried Dumplings (8 pcs)", price: 12.50, img: "assets/menu-dumplings.jpg", desc: "Golden fried dumplings with a crisp, lacy edge. 8 pieces." },
+    { id: "fried-garlic", cat: "sides", name: "Fried Garlic", price: 12.50, img: "assets/menu-fried-garlic.jpg", desc: "Whole garlic cloves fried until golden and mellow." },
+    { id: "cheese-ball5", cat: "sides", name: "Cheese Ball (5 pcs)", price: 8.75, img: "assets/menu-cheese-ball5.jpg", desc: "Crisp golden balls with a molten cheese center. 5 pieces." },
+    { id: "cheese-ball10", cat: "sides", name: "Cheese Ball (10 pcs)", price: 16.25, img: "assets/menu-cheese-ball10.jpg", desc: "Crisp golden balls with a molten cheese center. 10 pieces." },
     /* Extras */
     { id: "radish", cat: "extras", name: "Pickled Radish", price: 2.00, img: "assets/menu-radish.jpg" },
     { id: "cucumber", cat: "extras", name: "Pickled Cucumber", price: 2.00, img: "assets/menu-cucumber.jpg" },
     { id: "cabbage", cat: "extras", name: "Cabbage Salad", price: 3.75, img: "assets/menu-cabbage.jpg" },
     { id: "honey-mustard", cat: "extras", name: "Honey Mustard", price: 1.25, img: "assets/menu-honey-mustard.jpg" },
-    { id: "yang-sauce", cat: "extras", name: "Yangnyum Sauce", price: 1.25, img: "assets/menu-yang-sauce.jpg" }
+    { id: "yang-sauce", cat: "extras", name: "Yangnyum Sauce", price: 1.25, img: "assets/menu-yang-sauce.jpg" },
+    { id: "rice-bowl", cat: "extras", name: "Bowl of Rice", price: 2.50, img: "assets/menu-rice-bowl.jpg", desc: "A simple bowl of steamed white rice." },
+    /* Drinks */
+    { id: "coke", cat: "drinks", name: "Coke", price: 3.00, img: "assets/drink-coke.jpg", desc: "Chilled can of the classic." },
+    { id: "coke-zero", cat: "drinks", name: "Coke Zero", price: 3.00, img: "assets/drink-coke-zero.jpg", desc: "Chilled can, zero sugar." },
+    { id: "diet-coke", cat: "drinks", name: "Diet-Coke", price: 3.00, img: "assets/drink-diet-coke.jpg", desc: "Chilled can, crisp and light." },
+    { id: "sprite", cat: "drinks", name: "Sprite", price: 3.00, img: "assets/drink-sprite.jpg", desc: "Chilled lemon-lime, ice-cold and fizzy." },
+    { id: "fanta", cat: "drinks", name: "Fanta", price: 3.00, img: "assets/drink-fanta.jpg", desc: "Chilled orange soda, sweet and bright." }
   ];
   var STATUSES = ["Received", "Preparing", "Ready for pickup", "Picked up"];
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
