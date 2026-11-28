@@ -1,7 +1,8 @@
 /* Kokodak Koko Chicken — storefront logic.
    Menu items & prices: the restaurant's own public Uber Eats listing (Nov 2026).
-   Orders live in memory for this session and are shared between the customer
-   view and the owner dashboard, like our other demo sites. */
+   Orders are shared between the customer view and the owner dashboard,
+   and the basket, orders and owner code persist in localStorage so they
+   survive a page reload. */
 (function () {
   "use strict";
 
@@ -56,10 +57,58 @@
     });
   }
 
-  /* ================= state ================= */
-  var cart = [];           /* {id, flavor, qty} */
-  var orders = [];         /* placed orders, shared with dashboard */
-  var ownerFingerprint = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"; /* preset owner code, stored only as SHA-256 */
+  /* ================= state (persisted in localStorage) ================= */
+  var LS_CART = "kokodak_cart";
+  var LS_ORDERS = "kokodak_orders";
+  var LS_OWNER = "kokodak_owner_fp";
+  var DEFAULT_OWNER_FP = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"; /* preset owner code, stored only as SHA-256 */
+
+  function lsGet(key) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function lsSet(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable — keep working in memory */ }
+  }
+  function loadCart() {
+    var saved = lsGet(LS_CART);
+    if (!Array.isArray(saved)) return [];
+    return saved.filter(function (l) {
+      return l && byId(l.id) && typeof l.qty === "number" && l.qty > 0;
+    }).map(function (l) {
+      return { id: l.id, flavor: l.flavor || null, qty: Math.min(99, Math.floor(l.qty)) };
+    });
+  }
+  function loadOrders() {
+    var saved = lsGet(LS_ORDERS);
+    if (!Array.isArray(saved)) return [];
+    return saved.filter(function (o) {
+      return o && o.ref && Array.isArray(o.items) && typeof o.total === "number"
+        && typeof o.status === "number" && o.status >= 0 && o.status < STATUSES.length;
+    }).map(function (o) {
+      var placed = new Date(o.placedAt);
+      if (isNaN(placed.getTime())) placed = new Date();
+      return {
+        ref: String(o.ref), name: String(o.name || ""), phone: String(o.phone || ""),
+        pickup: String(o.pickup || "ASAP"), note: String(o.note || ""),
+        items: o.items, total: o.total, status: o.status, placedAt: placed
+      };
+    });
+  }
+  function loadOwnerFingerprint() {
+    var saved = lsGet(LS_OWNER);
+    if (typeof saved === "string" && /^[0-9a-f]{64}$/.test(saved)) return saved;
+    return DEFAULT_OWNER_FP;
+  }
+  function saveCart() { lsSet(LS_CART, cart); }
+  function saveOrders() { lsSet(LS_ORDERS, orders); }
+  function saveOwner() { lsSet(LS_OWNER, ownerFingerprint); }
+
+  var cart = loadCart();           /* {id, flavor, qty} */
+  var orders = loadOrders();       /* placed orders, shared with dashboard */
+  var ownerFingerprint = loadOwnerFingerprint();
 
   /* ================= sha-256 (subtle, with JS fallback) ================= */
   function sha256Sync(ascii) {
@@ -327,6 +376,7 @@
     return cart.reduce(function (s, l) { return s + byId(l.id).price * l.qty; }, 0);
   }
   function renderCart() {
+    saveCart();
     var count = cartCount();
     var badge = document.getElementById("cartCount");
     badge.hidden = count === 0;
@@ -488,6 +538,7 @@
   var ordersModal = document.getElementById("ordersModal");
   var ordersScrim = document.getElementById("ordersScrim");
   function renderOrders() {
+    saveOrders();
     document.getElementById("ordersEmpty").style.display = orders.length ? "none" : "";
     document.getElementById("ordersList").innerHTML = orders.map(function (o) {
       return '<article class="order-card"><div class="order-card-top"><h3>' + o.ref + "</h3>" + statusPill(o.status) + "</div>"
@@ -615,6 +666,7 @@
       }
       sha256(nw).then(function (nfp) {
         ownerFingerprint = nfp;
+        saveOwner();
         ok.hidden = false;
         document.getElementById("ccCurrent").value = "";
         document.getElementById("ccNew").value = "";
