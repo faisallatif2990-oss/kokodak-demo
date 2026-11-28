@@ -16,13 +16,13 @@
   ];
   var MENU = [
     /* Chicken */
-    { id: "whole", cat: "chicken", name: "Old-Fashioned Fried Whole Chicken (UNCUT)", price: 37.50, img: "assets/whole.jpg", desc: "A whole chicken fried to a golden crisp the old-fashioned way, served uncut for easy sharing.", pop: "Signature" },
-    { id: "whole-combo", cat: "chicken", name: "Old-Fashioned Fried Whole Chicken Combo (UNCUT)", price: 43.75, img: "assets/menu-whole-combo.jpg", desc: "Whole chicken fried to a golden crisp in a classic old-fashioned style, served uncut for easy sharing." },
+    { id: "whole", cat: "chicken", name: "Old-Fashioned Fried Whole Chicken (UNCUT)", price: 37.50, img: "assets/whole.jpg", desc: "Golden-crisp whole chicken, uncut for sharing.", pop: "Signature" },
+    { id: "whole-combo", cat: "chicken", name: "Old-Fashioned Fried Whole Chicken Combo (UNCUT)", price: 43.75, img: "assets/menu-whole-combo.jpg", desc: "Golden-crisp whole chicken combo, uncut." },
     { id: "fried", cat: "chicken", name: "Fried Chicken", price: 36.25, img: "assets/hero.jpg" },
-    { id: "halfnhalf", cat: "chicken", name: "Half n Half Fried Chicken", price: 37.50, img: "assets/menu-halfnhalf.jpg", desc: "Half-and-half order of crispy Korean fried chicken, split between two flavors." },
+    { id: "halfnhalf", cat: "chicken", name: "Half n Half Fried Chicken", price: 37.50, img: "assets/menu-halfnhalf.jpg", desc: "Crispy fried chicken, split between two flavors." },
     { id: "wing6", cat: "chicken", name: "Wings 6pc", price: 16.25, img: "assets/menu-wing6.jpg", flavors: true },
     { id: "wing12", cat: "chicken", name: "Wing 12pc", price: 26.25, img: "assets/yangnyeom.jpg", desc: "Chicken wings coated in a red glaze. 12 pieces.", pop: "#1 most liked", flavors: true },
-    { id: "wing18", cat: "chicken", name: "Wing 18pc", price: 32.50, img: "assets/menu-wing18.jpg", desc: "Crispy chicken wings, fried to a golden crunch. 18 pieces.", pop: "#3 most liked", flavors: true },
+    { id: "wing18", cat: "chicken", name: "Wing 18pc", price: 32.50, img: "assets/menu-wing18.jpg", desc: "Crispy wings with a golden crunch. 18 pieces.", pop: "#3 most liked", flavors: true },
     { id: "boneless-s", cat: "chicken", name: "Boneless (Small)", price: 24.99, img: "assets/menu-boneless-s.jpg", flavors: true },
     { id: "boneless-l", cat: "chicken", name: "Boneless (Large)", price: 31.25, img: "assets/boneless.jpg", flavors: true },
     { id: "halfnhalf-b", cat: "chicken", name: "Half N Half Boneless", price: 26.25, img: "assets/menu-halfnhalf-b.jpg", flavors: true },
@@ -201,10 +201,37 @@
   document.getElementById("bestGrid").innerHTML = MENU.filter(function (m) { return m.pop; })
     .map(dishCardHTML).join("");
 
+  /* ---- menu at a glance: horizontal dish slider ----
+     The filtered dishes render as slides in a scroll-snap track: a finger
+     swipe moves through them on touch screens, and on desktop the track
+     can be dragged with the mouse (plus prev/next buttons). */
   var menuGridEl = document.getElementById("menuGrid");
+  var sliderPrev = document.getElementById("sliderPrev");
+  var sliderNext = document.getElementById("sliderNext");
+  var sliderCount = document.getElementById("sliderCount");
+  function slideStep() {
+    var card = menuGridEl.querySelector(".dish-card");
+    if (!card) return 320;
+    var gap = parseFloat(window.getComputedStyle(menuGridEl).columnGap) || 20;
+    return card.getBoundingClientRect().width + gap;
+  }
+  function sliderIndex() {
+    var step = slideStep();
+    return step ? Math.round(menuGridEl.scrollLeft / step) : 0;
+  }
+  function updateSliderUI() {
+    var total = menuGridEl.children.length;
+    var idx = Math.min(sliderIndex(), Math.max(0, total - 1));
+    sliderCount.textContent = total ? (idx + 1) + " / " + total : "0 / 0";
+    var maxScroll = menuGridEl.scrollWidth - menuGridEl.clientWidth;
+    sliderPrev.disabled = menuGridEl.scrollLeft <= 4;
+    sliderNext.disabled = menuGridEl.scrollLeft >= maxScroll - 4;
+  }
   function renderMenuGrid(cat) {
     var items = cat === "all" ? MENU : MENU.filter(function (m) { return m.cat === cat; });
     menuGridEl.innerHTML = items.map(dishCardHTML).join("");
+    menuGridEl.scrollLeft = 0;
+    updateSliderUI();
   }
   renderMenuGrid("all");
   document.getElementById("menuFilters").addEventListener("click", function (e) {
@@ -215,6 +242,48 @@
     });
     renderMenuGrid(chip.getAttribute("data-filter"));
   });
+  menuGridEl.addEventListener("scroll", updateSliderUI, { passive: true });
+  window.addEventListener("resize", updateSliderUI);
+  function slideBy(dir) {
+    menuGridEl.scrollBy({ left: dir * slideStep(), behavior: reducedMotion ? "auto" : "smooth" });
+  }
+  sliderPrev.addEventListener("click", function () { slideBy(-1); });
+  sliderNext.addEventListener("click", function () { slideBy(1); });
+  /* mouse drag-to-slide (touch swipe is native scroll) */
+  var dragState = null;
+  var suppressSlideClick = false;
+  menuGridEl.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    dragState = { x: e.clientX, scroll: menuGridEl.scrollLeft, moved: false };
+  });
+  menuGridEl.addEventListener("pointermove", function (e) {
+    if (!dragState) return;
+    var dx = e.clientX - dragState.x;
+    if (!dragState.moved && Math.abs(dx) > 6) {
+      dragState.moved = true;
+      menuGridEl.classList.add("dragging");
+    }
+    if (dragState.moved) {
+      e.preventDefault();
+      menuGridEl.scrollLeft = dragState.scroll - dx;
+    }
+  });
+  function endDrag() {
+    if (!dragState) return;
+    if (dragState.moved) {
+      suppressSlideClick = true;
+      setTimeout(function () { suppressSlideClick = false; }, 80);
+    }
+    dragState = null;
+    menuGridEl.classList.remove("dragging");
+  }
+  menuGridEl.addEventListener("pointerup", endDrag);
+  menuGridEl.addEventListener("pointercancel", endDrag);
+  menuGridEl.addEventListener("pointerleave", endDrag);
+  /* a drag that ends on an Add button must not add the dish */
+  menuGridEl.addEventListener("click", function (e) {
+    if (suppressSlideClick) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 
   /* ================= crispy process (scroll-driven) ================= */
   var stepEls = Array.prototype.slice.call(document.querySelectorAll(".cstep"));
@@ -266,7 +335,7 @@
     document.getElementById("bookDishPrice").textContent = money(item.price);
     document.getElementById("bookCat").textContent = catLabel(item.cat);
     document.getElementById("bookDesc").textContent = item.desc || (item.flavors
-      ? "Pick your flavor: Original, Yangnyeom, Soy Garlic, Hot Soy or Snowing Cheese."
+      ? "Your pick of five flavors."
       : "From the Kokodak kitchen, made to order.");
     var addBtn = document.getElementById("bookAddBtn");
     addBtn.setAttribute("data-add", item.id);
