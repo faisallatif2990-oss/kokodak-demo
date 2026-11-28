@@ -363,10 +363,14 @@ main { padding-top: var(--header-h); }
   display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; cursor: pointer;
   background: transparent; border: 0; border-bottom: 1px solid rgba(90, 60, 20, 0.14); border-radius: 8px;
   padding: 7px 8px; color: var(--page-ink); min-height: 40px;
-  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 .menu-row:hover { background: rgba(255, 194, 31, 0.16); }
-.menu-row:active { transform: scale(0.98); }
+.menu-row .row-num {
+  flex: none; width: 19px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em;
+  color: #b08d4f; font-variant-numeric: tabular-nums; text-align: left;
+}
+.menu-row.is-selected .row-num { color: var(--red-dark); }
 .menu-row .row-main { flex: 1; min-width: 0; }
 .menu-row .row-name { display: block; font-size: 13px; font-weight: 700; line-height: 1.25; }
 .menu-row .row-pop { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--red-dark); margin-top: 1px; }

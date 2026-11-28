@@ -19,9 +19,9 @@
     { id: "whole-combo", cat: "chicken", name: "Old-Fashioned Fried Whole Chicken Combo (UNCUT)", price: 43.75, img: "assets/menu-whole-combo.jpg", desc: "Whole chicken fried to a golden crisp in a classic old-fashioned style, served uncut for easy sharing." },
     { id: "fried", cat: "chicken", name: "Fried Chicken", price: 36.25, img: "assets/hero.jpg" },
     { id: "halfnhalf", cat: "chicken", name: "Half n Half Fried Chicken", price: 37.50, img: "assets/menu-halfnhalf.jpg", desc: "Half-and-half order of crispy Korean fried chicken, split between two flavors." },
+    { id: "wing6", cat: "chicken", name: "Wings 6pc", price: 16.25, img: "assets/menu-wing6.jpg", flavors: true },
     { id: "wing12", cat: "chicken", name: "Wing 12pc", price: 26.25, img: "assets/yangnyeom.jpg", desc: "Chicken wings coated in a red glaze. 12 pieces.", pop: "#1 most liked", flavors: true },
     { id: "wing18", cat: "chicken", name: "Wing 18pc", price: 32.50, img: "assets/menu-wing18.jpg", desc: "Crispy chicken wings, fried to a golden crunch. 18 pieces.", pop: "#3 most liked", flavors: true },
-    { id: "wing6", cat: "chicken", name: "Wings 6pc", price: 16.25, img: "assets/menu-wing6.jpg", flavors: true },
     { id: "boneless-s", cat: "chicken", name: "Boneless (Small)", price: 24.99, img: "assets/menu-boneless-s.jpg", flavors: true },
     { id: "boneless-l", cat: "chicken", name: "Boneless (Large)", price: 31.25, img: "assets/boneless.jpg", flavors: true },
     { id: "halfnhalf-b", cat: "chicken", name: "Half N Half Boneless", price: 26.25, img: "assets/menu-halfnhalf-b.jpg", flavors: true },
@@ -234,10 +234,14 @@
   var selectedId = "wing12";
 
   var listHTML = "";
+  var rowNum = 0;
   CATEGORIES.forEach(function (c) {
     listHTML += '<p class="book-cat-title">' + c.label + "</p>";
     MENU.filter(function (m) { return m.cat === c.id; }).forEach(function (m) {
+      rowNum++;
+      var num = (rowNum < 10 ? "0" : "") + rowNum;
       listHTML += '<div class="menu-row' + (m.id === selectedId ? " is-selected" : "") + '" role="option" tabindex="0" aria-selected="' + (m.id === selectedId) + '" data-select="' + m.id + '">'
+        + '<span class="row-num" aria-hidden="true">' + num + "</span>"
         + '<span class="row-main"><span class="row-name">' + esc(m.name) + "</span>"
         + (m.pop ? '<span class="row-pop">' + esc(m.pop).toUpperCase() + "</span>" : "")
         + '</span><span class="row-price">' + money(m.price) + "</span>"
