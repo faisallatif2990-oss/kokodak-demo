@@ -230,17 +230,14 @@
   /* ================= the menu book ================= */
   var bookEl = document.getElementById("book");
   var bookListEl = document.getElementById("bookList");
-  var flipPage = document.getElementById("flipPage");
-  var dishWrap = document.querySelector(".page-dish");
+  var dishWrap = document.getElementById("pageRight");
   var selectedId = "wing12";
-  var flipTimer = null;
 
   var listHTML = "";
   CATEGORIES.forEach(function (c) {
     listHTML += '<p class="book-cat-title">' + c.label + "</p>";
     MENU.filter(function (m) { return m.cat === c.id; }).forEach(function (m) {
       listHTML += '<div class="menu-row' + (m.id === selectedId ? " is-selected" : "") + '" role="option" tabindex="0" aria-selected="' + (m.id === selectedId) + '" data-select="' + m.id + '">'
-        + '<img src="' + m.img + '" alt="" loading="lazy" />'
         + '<span class="row-main"><span class="row-name">' + esc(m.name) + "</span>"
         + (m.pop ? '<span class="row-pop">' + esc(m.pop).toUpperCase() + "</span>" : "")
         + '</span><span class="row-price">' + money(m.price) + "</span>"
@@ -249,6 +246,9 @@
     });
   });
   bookListEl.innerHTML = listHTML;
+  /* keep the pre-selected name in view inside the page when the book opens */
+  var selRow = bookListEl.querySelector(".menu-row.is-selected");
+  if (selRow) bookListEl.scrollTop = Math.max(0, selRow.offsetTop - bookListEl.offsetTop - 30);
 
   function paintBook(item) {
     document.getElementById("bookDishImg").src = item.img;
@@ -266,7 +266,7 @@
     void dishWrap.offsetWidth;
     dishWrap.classList.add("pop");
   }
-  function selectItem(id, animate) {
+  function selectItem(id) {
     var item = byId(id);
     if (!item) return;
     selectedId = id;
@@ -275,27 +275,21 @@
       r.classList.toggle("is-selected", on);
       r.setAttribute("aria-selected", String(on));
     });
-    if (animate && !reducedMotion && bookEl.classList.contains("open")) {
-      flipPage.classList.remove("flipping");
-      void flipPage.offsetWidth;
-      flipPage.classList.add("flipping");
-      clearTimeout(flipTimer);
-      flipTimer = setTimeout(function () { paintBook(item); }, 290);
-    } else {
-      paintBook(item);
-    }
+    /* the name comes forward in the list and the dish pops out of the
+       book's centre onto the right page at the same moment */
+    paintBook(item);
   }
   bookListEl.addEventListener("click", function (e) {
     if (e.target.closest("[data-add]")) return; /* quick-add handled globally */
     var row = e.target.closest("[data-select]");
-    if (row) selectItem(row.getAttribute("data-select"), true);
+    if (row) selectItem(row.getAttribute("data-select"));
   });
   bookListEl.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " ") return;
     var row = e.target.closest("[data-select]");
     if (row && !e.target.closest("[data-add]")) {
       e.preventDefault();
-      selectItem(row.getAttribute("data-select"), true);
+      selectItem(row.getAttribute("data-select"));
     }
   });
   paintBook(byId(selectedId));

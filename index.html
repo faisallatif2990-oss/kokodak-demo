@@ -160,30 +160,26 @@
       <!-- ============ THE MENU BOOK ============ -->
       <section class="bookmenu" id="menu">
         <div class="bookmenu-head">
-          <h2>Flip the page and see <span>what comes out</span></h2>
-          <p>Pick a dish from the list — it lands on the open page. Wings and boneless come in your pick of flavor: Original, Yangnyeom, Soy Garlic, Hot Soy or Snowing Cheese.</p>
+          <h2>Tap a name — <span>the dish appears</span></h2>
+          <p>Every dish is written on the left page of the book. Tap a name and its photo comes out of the middle, onto the right page. Wings and boneless come in your pick of flavor: Original, Yangnyeom, Soy Garlic, Hot Soy or Snowing Cheese.</p>
         </div>
         <div class="bookmenu-grid">
           <div class="book-scene">
             <div class="book" id="book">
               <div class="book-pages">
                 <div class="page page-left">
-                  <p class="page-brand">KOKODAK</p>
-                  <p class="page-cat" id="bookCat">Chicken</p>
-                  <p class="page-desc" id="bookDesc"></p>
-                  <div class="page-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <p class="page-brand">KOKODAK · MENU</p>
+                  <div class="book-list" id="bookList" role="listbox" aria-label="Menu items"><!-- rendered by app.js --></div>
                   <p class="page-foot">Fried to order · Koreatown, LA</p>
                 </div>
-                <div class="page page-right">
+                <div class="page page-right" id="pageRight">
+                  <p class="page-cat" id="bookCat">Chicken</p>
                   <div class="page-dish">
                     <img id="bookDishImg" src="assets/yangnyeom.jpg" alt="" />
                   </div>
                   <p class="page-dish-name" id="bookDishName">Wing 12pc</p>
                   <span class="price-tag" id="bookDishPrice">$26.25</span>
-                </div>
-                <div class="flip-page" id="flipPage" aria-hidden="true">
-                  <div class="flip-face flip-front"></div>
-                  <div class="flip-face flip-back"></div>
+                  <p class="page-desc" id="bookDesc"></p>
                 </div>
               </div>
               <div class="book-cover" id="bookCover" aria-hidden="true">
@@ -194,7 +190,6 @@
             </div>
             <button class="btn btn-amber book-add" id="bookAddBtn" type="button" data-add="wing12">Add to order · <span id="bookAddPrice">$26.25</span></button>
           </div>
-          <div class="book-list" id="bookList" role="listbox" aria-label="Menu items"><!-- rendered by app.js --></div>
         </div>
       </section>
 
