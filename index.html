@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>Kokodak Koko Chicken — Crunch from the First Bite</title>
     <meta name="description" content="Kokodak Koko Chicken — old-school Korean fried chicken in Koreatown, Los Angeles. Whole chickens fried to order, yangnyeom wings, tteokbokki. Order pickup online." />
@@ -18,7 +18,9 @@
         <span class="brand-text">KOKODAK<em>KOKO CHICKEN</em></span>
       </a>
       <nav class="main-nav" aria-label="Main">
+        <a href="#best">Best Sellers</a>
         <a href="#menu">Menu</a>
+        <a href="#book">Menu Book</a>
         <a href="#crispy">Our Crispy Secret</a>
         <a href="#visit">Visit</a>
         <button class="nav-linklike" id="navOrdersBtn" type="button">My Orders</button>
@@ -37,90 +39,96 @@
     </header>
 
     <main id="top">
-      <!-- ============ HERO SLIDER ============ -->
-      <section class="hero" id="hero" aria-label="Kokodak highlights">
-        <div class="hero-slides">
-          <!-- Slide 1 — the bucket -->
-          <article class="slide slide-split is-active" data-slide="0" aria-label="Crunch from the first bite">
-            <div class="slide-copy">
-              <span class="pill-badge">FRIED WHOLE, THE OLD-SCHOOL WAY</span>
-              <h1>Crunch from the first bite</h1>
-              <p class="slide-sub">Whole chickens and wings, double-fried to order in the heart of Koreatown.</p>
-              <div class="slide-ctas">
-                <a class="btn btn-amber btn-lg" href="#menu">Order Pickup</a>
-              </div>
-              <div class="rating-pill" aria-label="Rated 4.8 stars on Google from about 23 reviews">
-                <span class="stars" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
-                  <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
-                </span>
-                <strong>4.8</strong><span class="rating-sub">on Google · ~23 reviews</span>
-              </div>
-            </div>
-            <div class="slide-visual">
-              <div class="halo" aria-hidden="true"></div>
-              <img class="hero-food" src="assets/hero-bucket.jpg" alt="A bucket overflowing with golden fried chicken, steam rising" />
-              <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-          </article>
-
-          <!-- Slide 2 — the explosion -->
-          <article class="slide slide-bleed" data-slide="1" aria-label="Every piece crackles" aria-hidden="true">
-            <img class="slide-bg" src="assets/hero-scatter.jpg" alt="Fried chicken pieces and fries bursting through the air with steam" />
-            <div class="slide-shade" aria-hidden="true"></div>
-            <div class="burst-zone" aria-hidden="true"></div>
-            <div class="slide-copy slide-copy-bleed">
-              <span class="pill-badge">NO SOGGY BITES, EVER</span>
-              <h1>Every piece crackles</h1>
-              <p class="slide-sub">Wings, boneless and fries — fried when you order, never waiting under a lamp.</p>
-              <div class="slide-ctas">
-                <a class="btn btn-amber btn-lg" href="#menu">See the Menu</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Slide 3 — the lineup -->
-          <article class="slide slide-bleed" data-slide="2" aria-label="The whole family in one bucket" aria-hidden="true">
-            <img class="slide-bg" src="assets/hero-lineup.jpg" alt="Chicken sandwiches and wraps lined up on a dark reflective surface" />
-            <div class="slide-shade" aria-hidden="true"></div>
-            <div class="light-shaft" aria-hidden="true"></div>
-            <div class="slide-copy slide-copy-bleed">
-              <span class="pill-badge">BUILT FOR THE TABLE</span>
-              <h1>The whole family in one bucket</h1>
-              <p class="slide-sub">Whole chickens, halves and combos — one order feeds the whole table.</p>
-              <div class="slide-ctas">
-                <a class="btn btn-amber btn-lg" href="#menu">Feed the Table</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="hero-controls">
-          <button class="hero-arrow" id="heroPrev" type="button" aria-label="Previous slide">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-          </button>
-          <div class="hero-dots" id="heroDots" role="tablist" aria-label="Slides">
-            <button type="button" class="hero-dot is-on" data-goto="0" aria-label="Slide 1: Crunch from the first bite"></button>
-            <button type="button" class="hero-dot" data-goto="1" aria-label="Slide 2: Every piece crackles"></button>
-            <button type="button" class="hero-dot" data-goto="2" aria-label="Slide 3: The whole family in one bucket"></button>
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="hero" aria-label="Kokodak Koko Chicken">
+        <img class="hero-bg" src="assets/hero-bucket-family.jpg" alt="A bucket overflowing with golden Korean fried chicken on a dark wooden table" />
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <span class="pill-badge">KOREAN FRIED CHICKEN · KOREATOWN, LA</span>
+          <h1>Crunch from the first bite</h1>
+          <p class="hero-sub">Whole chickens and wings, double-fried to order the old-school Korean way — craggy golden crust, juicy inside, never waiting under a lamp.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-red btn-lg" href="#menu">Order Pickup</a>
+            <a class="btn btn-ghost-light btn-lg" href="#book">Open the Menu Book</a>
           </div>
-          <button class="hero-arrow" id="heroNext" type="button" aria-label="Next slide">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
+          <p class="hero-facts">
+            <span>3054 W 8th St, Los Angeles</span><i aria-hidden="true">·</i>
+            <span>Open daily from 11 AM</span><i aria-hidden="true">·</i>
+            <a href="tel:+12132639287">(213) 263-9287</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ BEST SELLERS ============ -->
+      <section class="section best" id="best">
+        <div class="section-head">
+          <p class="kicker">Start here</p>
+          <h2>Best <span>sellers</span></h2>
+          <p class="section-sub">The dishes this neighborhood orders again and again — ranked on the restaurant’s own delivery listing.</p>
+        </div>
+        <div class="dish-grid dish-grid-best" id="bestGrid"><!-- rendered by app.js --></div>
+      </section>
+
+      <!-- ============ MENU AT A GLANCE ============ -->
+      <section class="section menu-glance" id="menu">
+        <div class="section-head">
+          <p class="kicker">The full menu</p>
+          <h2>Every dish, <span>at a glance</span></h2>
+          <p class="section-sub">All 25 dishes with their real photos and prices. Wings and boneless come in your pick of flavor: Original, Yangnyeom, Soy Garlic, Hot Soy or Snowing Cheese.</p>
+        </div>
+        <div class="menu-filters" id="menuFilters" role="group" aria-label="Filter the menu">
+          <button type="button" class="filter-chip is-on" data-filter="all">All</button>
+          <button type="button" class="filter-chip" data-filter="chicken">Chicken</button>
+          <button type="button" class="filter-chip" data-filter="specialty">Specialty</button>
+          <button type="button" class="filter-chip" data-filter="sides">Sides</button>
+          <button type="button" class="filter-chip" data-filter="extras">Extras</button>
+        </div>
+        <div class="dish-grid" id="menuGrid"><!-- rendered by app.js --></div>
+      </section>
+
+      <!-- ============ THE MENU BOOK ============ -->
+      <section class="bookmenu" id="book">
+        <div class="bookmenu-head">
+          <p class="kicker">The signature book</p>
+          <h2>Tap a name — <span>the dish appears</span></h2>
+          <p>Every dish is written on the left page of the book, in one numbered list. Tap a name and it lifts off the page while its photo comes out of the middle, onto the right page.</p>
+        </div>
+        <div class="book-scene">
+          <div class="book" id="bookEl">
+            <div class="book-pages">
+              <div class="page page-left">
+                <p class="page-brand">KOKODAK · MENU</p>
+                <div class="book-list" id="bookList" role="listbox" aria-label="Menu items"><!-- rendered by app.js --></div>
+                <p class="page-foot">Fried to order · Koreatown, LA</p>
+              </div>
+              <div class="page page-right" id="pageRight">
+                <p class="page-cat" id="bookCat">Chicken</p>
+                <div class="page-dish">
+                  <img id="bookDishImg" src="assets/yangnyeom.jpg" alt="" />
+                </div>
+                <p class="page-dish-name" id="bookDishName">Wing 12pc</p>
+                <span class="price-tag" id="bookDishPrice">$26.25</span>
+                <p class="page-desc" id="bookDesc"></p>
+              </div>
+            </div>
+            <div class="book-cover" id="bookCover" aria-hidden="true">
+              <p class="cover-brand">KOKODAK</p>
+              <p class="cover-sub">KOKO CHICKEN</p>
+              <p class="cover-menu">MENU</p>
+            </div>
+          </div>
+          <button class="btn btn-red book-add" id="bookAddBtn" type="button" data-add="wing12">Add to order · <span id="bookAddPrice">$26.25</span></button>
         </div>
       </section>
 
       <!-- ============ WHAT MAKES IT CRISPY ============ -->
       <section class="crispy" id="crispy">
         <div class="crispy-head">
+          <p class="kicker">From our kitchen</p>
           <h2>What makes it <span>crispy?</span></h2>
         </div>
         <div class="crispy-wrap">
           <div class="crispy-visual">
-            <div class="crispy-halo" aria-hidden="true"></div>
             <img class="crispy-img is-on" data-step-img="0" src="assets/step-raw.jpg" alt="Raw marinated chicken pieces piled on dark slate with spices" />
             <img class="crispy-img" data-step-img="1" src="assets/step-spice.jpg" alt="Chicken bursting through red spice and flame" loading="lazy" />
             <img class="crispy-img" data-step-img="2" src="assets/step-oil.jpg" alt="Breaded chicken pieces splashing into bubbling golden oil" loading="lazy" />
@@ -157,45 +165,10 @@
         </div>
       </section>
 
-      <!-- ============ THE MENU BOOK ============ -->
-      <section class="bookmenu" id="menu">
-        <div class="bookmenu-head">
-          <h2>Tap a name — <span>the dish appears</span></h2>
-          <p>Every dish is written on the left page of the book. Tap a name and its photo comes out of the middle, onto the right page. Wings and boneless come in your pick of flavor: Original, Yangnyeom, Soy Garlic, Hot Soy or Snowing Cheese.</p>
-        </div>
-        <div class="bookmenu-grid">
-          <div class="book-scene">
-            <div class="book" id="book">
-              <div class="book-pages">
-                <div class="page page-left">
-                  <p class="page-brand">KOKODAK · MENU</p>
-                  <div class="book-list" id="bookList" role="listbox" aria-label="Menu items"><!-- rendered by app.js --></div>
-                  <p class="page-foot">Fried to order · Koreatown, LA</p>
-                </div>
-                <div class="page page-right" id="pageRight">
-                  <p class="page-cat" id="bookCat">Chicken</p>
-                  <div class="page-dish">
-                    <img id="bookDishImg" src="assets/yangnyeom.jpg" alt="" />
-                  </div>
-                  <p class="page-dish-name" id="bookDishName">Wing 12pc</p>
-                  <span class="price-tag" id="bookDishPrice">$26.25</span>
-                  <p class="page-desc" id="bookDesc"></p>
-                </div>
-              </div>
-              <div class="book-cover" id="bookCover" aria-hidden="true">
-                <p class="cover-brand">KOKODAK</p>
-                <p class="cover-sub">KOKO CHICKEN</p>
-                <p class="cover-menu">MENU</p>
-              </div>
-            </div>
-            <button class="btn btn-amber book-add" id="bookAddBtn" type="button" data-add="wing12">Add to order · <span id="bookAddPrice">$26.25</span></button>
-          </div>
-        </div>
-      </section>
-
       <!-- ============ VISIT ============ -->
       <section class="section visit" id="visit">
         <div class="section-head">
+          <p class="kicker">Visit us</p>
           <h2>Find us in <span>Koreatown</span></h2>
         </div>
         <div class="visit-grid">
@@ -236,6 +209,12 @@
       </div>
       <p class="footer-base">© 2026 Kokodak Koko Chicken. Demo website — online ordering shown in demonstration form.</p>
     </footer>
+
+    <!-- ============ STICKY MOBILE ORDER BAR ============ -->
+    <div class="sticky-bar" id="stickyBar">
+      <span class="sticky-text" id="stickyText">0 items · $0.00</span>
+      <button class="btn btn-red sticky-btn" id="stickyViewBtn" type="button">View order</button>
+    </div>
 
     <!-- ============ CART / CHECKOUT DRAWER ============ -->
     <div class="scrim" id="scrim" hidden></div>
@@ -285,7 +264,7 @@
         <p class="confirm-ref">Reference <strong id="confirmRef">KK-0000</strong></p>
         <p id="confirmText">Show this reference at the counter when you pick up at 3054 W 8th St. This is a demo order, so nothing has been sent to the restaurant.</p>
         <div class="status-track" id="confirmTrack"></div>
-        <button class="btn btn-amber btn-block" id="confirmOrdersBtn" type="button">Track in My Orders</button>
+        <button class="btn btn-red btn-block" id="confirmOrdersBtn" type="button">Track in My Orders</button>
         <button class="btn btn-ghost btn-block" id="confirmDoneBtn" type="button">Done</button>
       </div>
     </aside>
@@ -365,7 +344,7 @@
           <label class="field"><span>New code</span><input id="ccNew" type="password" inputmode="numeric" autocomplete="off" placeholder="New code (4+ characters)" /></label>
           <p class="form-error" id="ccError" hidden></p>
           <p class="form-ok" id="ccOk" hidden>Access code updated.</p>
-          <button class="btn btn-amber" type="submit">Update code</button>
+          <button class="btn btn-red" type="submit">Update code</button>
         </form>
       </div>
       <button class="btn btn-ghost" id="dashSignOut" type="button">Sign out</button>

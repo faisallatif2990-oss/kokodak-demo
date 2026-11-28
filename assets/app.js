@@ -137,79 +137,35 @@
     toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2400);
   }
 
-  /* ================= hero slider ================= */
-  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
-  var dots = Array.prototype.slice.call(document.querySelectorAll(".hero-dot"));
-  var heroEl = document.getElementById("hero");
-  var curSlide = 0, heroTimer = null, heroPaused = false;
-
-  function burstCrumbs(slide) {
-    if (reducedMotion) return;
-    var zone = slide.querySelector(".burst-zone");
-    if (!zone) return;
-    zone.innerHTML = "";
-    var rect = zone.getBoundingClientRect();
-    var cx = rect.width * 0.52, cy = rect.height * 0.46;
-    for (var i = 0; i < 22; i++) {
-      var s = document.createElement("span");
-      s.className = "crumb";
-      var size = 4 + Math.random() * 9;
-      s.style.width = size + "px";
-      s.style.height = size + "px";
-      s.style.left = cx + "px";
-      s.style.top = cy + "px";
-      zone.appendChild(s);
-      var ang = Math.random() * Math.PI * 2;
-      var dist = 120 + Math.random() * Math.max(180, rect.width * 0.34);
-      var dx = Math.cos(ang) * dist;
-      var dy = Math.sin(ang) * dist * 0.72 - 40;
-      s.animate([
-        { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
-        { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(0.35)", opacity: 0 }
-      ], { duration: 750 + Math.random() * 450, easing: "cubic-bezier(.16,.84,.3,1)", delay: Math.random() * 90 });
-    }
-    setTimeout(function () { zone.innerHTML = ""; }, 1500);
+  /* ================= best sellers + menu at a glance ================= */
+  function dishCardHTML(m) {
+    var desc = m.desc || (m.flavors ? "Your pick of five flavors: Original, Yangnyeom, Soy Garlic, Hot Soy or Snowing Cheese." : "");
+    return '<article class="dish-card">'
+      + '<div class="dish-photo"><img src="' + m.img + '" alt="' + esc(m.name) + '" loading="lazy" />'
+      + (m.pop ? '<span class="dish-badge">' + esc(m.pop) + "</span>" : "")
+      + '</div><div class="dish-body"><div class="dish-top"><h3>' + esc(m.name) + "</h3>"
+      + '<span class="dish-price">' + money(m.price) + "</span></div>"
+      + (desc ? '<p class="dish-desc">' + esc(desc) + "</p>" : "")
+      + '<button type="button" class="dish-add" data-add="' + m.id + '">Add to order</button>'
+      + "</div></article>";
   }
+  document.getElementById("bestGrid").innerHTML = MENU.filter(function (m) { return m.pop; })
+    .map(dishCardHTML).join("");
 
-  function goSlide(n, fromAuto) {
-    var next = (n + slides.length) % slides.length;
-    slides.forEach(function (s, i) {
-      var on = i === next;
-      s.classList.toggle("is-active", on);
-      s.classList.toggle("is-leaving", i === curSlide && !on);
-      s.setAttribute("aria-hidden", String(!on));
+  var menuGridEl = document.getElementById("menuGrid");
+  function renderMenuGrid(cat) {
+    var items = cat === "all" ? MENU : MENU.filter(function (m) { return m.cat === cat; });
+    menuGridEl.innerHTML = items.map(dishCardHTML).join("");
+  }
+  renderMenuGrid("all");
+  document.getElementById("menuFilters").addEventListener("click", function (e) {
+    var chip = e.target.closest("[data-filter]");
+    if (!chip) return;
+    document.querySelectorAll("#menuFilters .filter-chip").forEach(function (c) {
+      c.classList.toggle("is-on", c === chip);
     });
-    dots.forEach(function (d, i) { d.classList.toggle("is-on", i === next); });
-    if (next === 1 && curSlide !== 1) burstCrumbs(slides[1]);
-    curSlide = next;
-    restartHeroTimer();
-  }
-  function restartHeroTimer() {
-    clearInterval(heroTimer);
-    if (reducedMotion) return;
-    heroTimer = setInterval(function () {
-      if (!heroPaused && !document.hidden) goSlide(curSlide + 1, true);
-    }, 5600);
-  }
-  document.getElementById("heroNext").addEventListener("click", function () { goSlide(curSlide + 1); });
-  document.getElementById("heroPrev").addEventListener("click", function () { goSlide(curSlide - 1); });
-  document.getElementById("heroDots").addEventListener("click", function (e) {
-    var d = e.target.closest("[data-goto]");
-    if (d) goSlide(+d.getAttribute("data-goto"));
+    renderMenuGrid(chip.getAttribute("data-filter"));
   });
-  heroEl.addEventListener("pointerenter", function () { heroPaused = true; });
-  heroEl.addEventListener("pointerleave", function () { heroPaused = false; });
-  heroEl.addEventListener("focusin", function () { heroPaused = true; });
-  heroEl.addEventListener("focusout", function () { heroPaused = false; });
-  var touchX = null;
-  heroEl.addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
-  heroEl.addEventListener("touchend", function (e) {
-    if (touchX === null) return;
-    var dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 48) goSlide(curSlide + (dx < 0 ? 1 : -1));
-    touchX = null;
-  }, { passive: true });
-  restartHeroTimer();
 
   /* ================= crispy process (scroll-driven) ================= */
   var stepEls = Array.prototype.slice.call(document.querySelectorAll(".cstep"));
@@ -228,7 +184,7 @@
   }
 
   /* ================= the menu book ================= */
-  var bookEl = document.getElementById("book");
+  var bookEl = document.getElementById("bookEl");
   var bookListEl = document.getElementById("bookList");
   var dishWrap = document.getElementById("pageRight");
   var selectedId = "wing12";
@@ -252,7 +208,7 @@
   bookListEl.innerHTML = listHTML;
   /* keep the pre-selected name in view inside the page when the book opens */
   var selRow = bookListEl.querySelector(".menu-row.is-selected");
-  if (selRow) bookListEl.scrollTop = Math.max(0, selRow.offsetTop - bookListEl.offsetTop - 30);
+  if (selRow) bookListEl.scrollTop = Math.max(0, selRow.offsetTop - bookListEl.offsetTop - 46);
 
   function paintBook(item) {
     document.getElementById("bookDishImg").src = item.img;
@@ -385,13 +341,31 @@
         + '<div class="cart-line-foot"><span class="qty-ctrl">'
         + '<button type="button" data-dec="' + idx + '" aria-label="One less">−</button><span>' + l.qty + "</span>"
         + '<button type="button" data-inc="' + idx + '" aria-label="One more">+</button></span>'
-        + '<span class="line-price">' + money(m.price * l.qty) + "</span></div></div></div>";
+        + '<span class="line-price">' + money(m.price * l.qty) + "</span></div></div>"
+        + '<button type="button" class="cart-remove" data-remove="' + idx + '" aria-label="Remove ' + esc(m.name) + ' from order">'
+        + '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6"/></svg>'
+        + "Remove</button></div>";
     }).join("");
     document.getElementById("sumSubtotal").textContent = money(cartTotal());
     document.getElementById("coTotal").textContent = money(cartTotal());
+    /* sticky mobile order bar follows the basket */
+    var bar = document.getElementById("stickyBar");
+    bar.classList.toggle("show", count > 0);
+    document.body.classList.toggle("has-cart", count > 0);
+    if (count > 0) {
+      document.getElementById("stickyText").textContent =
+        count + (count === 1 ? " item" : " items") + " · " + money(cartTotal());
+    }
   }
   document.getElementById("cartItems").addEventListener("click", function (e) {
-    var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+    var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]");
+    if (rem) {
+      var removed = byId(cart[+rem.getAttribute("data-remove")].id);
+      cart.splice(+rem.getAttribute("data-remove"), 1);
+      renderCart();
+      toast("Removed " + removed.name);
+      return;
+    }
     if (inc) cart[+inc.getAttribute("data-inc")].qty++;
     else if (dec) {
       var i = +dec.getAttribute("data-dec");
@@ -420,6 +394,7 @@
     scrim.hidden = true;
   }
   document.getElementById("cartBtn").addEventListener("click", openDrawer);
+  document.getElementById("stickyViewBtn").addEventListener("click", openDrawer);
   document.getElementById("drawerClose").addEventListener("click", closeDrawer);
   scrim.addEventListener("click", closeDrawer);
   document.getElementById("toCheckoutBtn").addEventListener("click", function () { showView("viewCheckout"); });
@@ -522,6 +497,10 @@
     }).join("");
   }
   function openOrders() {
+    /* never stack overlays: the cart/confirmation drawer and the flavor
+       sheet close before My Orders opens */
+    closeDrawer();
+    closeSheet();
     renderOrders();
     ordersScrim.hidden = false;
     ordersModal.classList.add("open");
